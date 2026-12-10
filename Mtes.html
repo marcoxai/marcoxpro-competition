@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARCOX PRODUCTION - Competition Analysis 2026</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;margin:0;padding:0}
+:root{--navy:#071A3D;--navy2:#12295E;--blue:#1D4ED8;--blue2:#2563EB;--cyan:#22C8E5;--amber:#FFB020;--amber2:#FFC94D;--bg:#EFF3F9;--text:#0F1E3A;--muted:#64748B;--line:#E2E8F0}
+body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo-mark{width:44px;height:44px;background:linear-gradient(135deg,#071A3D,#1D4ED8 70%,#22C8E5);border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;flex-shrink:0;box-shadow:0 8px 18px rgba(29,78,216,.35)}
+.logo{font-weight:900;font-size:19px;color:#071A3D;line-height:1;letter-spacing:-.3px}.logo small{display:block;font-size:10px;letter-spacing:2.5px;color:#64748B;font-weight:800;margin-top:3px}
+.hamburger{margin-left:auto;width:44px;height:44px;background:#F1F5F9;border:1px solid var(--line);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.hamburger span{width:20px;height:2.2px;background:#071A3D;border-radius:2px;display:block}
+.btn-primary{background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff;padding:12px 18px;border:0;border-radius:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(29,78,216,.25)}
+.btn-amber{background:linear-gradient(135deg,#FFB020,#FFC94D);color:#1A1200;padding:13px 20px;border:0;border-radius:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 20px rgba(255,176,32,.35)}
+.btn-white{background:#fff;border:1px solid #CBD5E1;color:#071A3D;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-small{background:#EEF4FF;color:#071A3D;border:1px solid #DCE8FF;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px}
+.drawer{position:fixed;top:0;right:-310px;width:290px;height:100%;background:#fff;z-index:100;transition:.3s;padding:24px;box-shadow:-20px 0 40px rgba(0,0,0,.15);color:#17233B}.drawer.open{right:0}.drawer a{display:flex;gap:12px;align-items:center;color:#17233B;text-decoration:none;padding:13px;border-radius:12px;font-weight:700}.drawer a:hover{background:#EEF4FF}.close{position:absolute;top:12px;left:14px;cursor:pointer;font-weight:900}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:none}.overlay.show{display:block}
+.hero{background:radial-gradient(900px 400px at 80% 0%,rgba(34,200,229,.35),transparent 60%),linear-gradient(135deg,#071A3D 0%,#12295E 55%,#0B3A6B 100%);color:#fff;padding:36px 16px 30px;overflow:hidden}
+.hero-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:center}@media(max-width:780px){.hero-inner{grid-template-columns:1fr}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;backdrop-filter:blur(6px)}.badge i{width:8px;height:8px;background:#22C8E5;border-radius:50%;display:block;box-shadow:0 0 0 4px rgba(34,200,229,.25)}
+.hero h1{font-size:clamp(36px,5.5vw,56px);line-height:.98;letter-spacing:-1.5px;margin:16px 0 12px;font-weight:900}.hero h1 span{color:#22C8E5}
+.hero p{opacity:.88;max-width:540px;font-size:15px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.mini-features{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.mini-features div{display:flex;gap:8px;align-items:center;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;font-weight:600}
+.hero-card{background:#fff;color:#17233B;border-radius:22px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}.hero-card .big{font-size:26px;font-weight:900;color:#071A3D;line-height:1.15}
+.timer-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:14px}
+.timer-box{background:linear-gradient(180deg,#EEF4FF,#fff);border:1px solid #DCE8FF;border-radius:14px;padding:12px 6px;text-align:center}
+.timer-box b{font-size:26px;display:block;line-height:1;color:#071A3D}
+.timer-box span{font-size:10px;letter-spacing:2px;color:#1D4ED8;font-weight:900}
+.timer-label{font-size:12px;letter-spacing:1px;color:#64748B;font-weight:800;margin-top:2px}
+.container{max-width:1080px;margin:auto;padding:26px 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(15,30,58,.04)}
+.section-title{font-size:23px;font-weight:900;color:#071A3D;display:flex;gap:11px;align-items:center;margin:6px 0 14px;letter-spacing:-.4px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.grid5{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:12px}@media(max-width:900px){.grid5{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid5{grid-template-columns:1fr}}
+.prize{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;padding:20px 14px;text-align:center;transition:.2s;backdrop-filter:blur(4px)}.prize:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}.prize.featured{border:2px solid #1D4ED8;background:linear-gradient(180deg,#EEF4FF,#fff);box-shadow:0 12px 24px rgba(29,78,216,.12)}.prize b{font-size:16px}.prize .amt{font-size:18px;font-weight:900;color:#071A3D;margin:8px 0;line-height:1.3}
+.kategori-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s}.kategori-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.08)}
+label{font-weight:800;font-size:14px;display:block;margin-top:14px}input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1.5px solid #CBD5E1;border-radius:12px;font-size:14px;background:#fff;color:#000;outline:none}input:focus,select:focus,textarea:focus{border-color:#1D4ED8;box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.btn-full{background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff;padding:15px 20px;border:0;border-radius:13px;font-weight:900;cursor:pointer;width:100%;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 20px rgba(29,78,216,.22)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;color:#000}th,td{border:1px solid #E2E8F0;padding:10px;text-align:left;vertical-align:top}th{background:#071A3D;color:#fff}
+.hidden{display:none}.success{text-align:center;padding:32px 16px}
+.token-box{background:linear-gradient(135deg,#071A3D,#12295E);color:#FFB020;font-size:28px;font-weight:900;letter-spacing:2px;padding:18px;border-radius:15px;margin:14px 0;box-shadow:0 12px 24px rgba(7,26,61,.25)}
+.token-locked{background:linear-gradient(135deg,#FEF3C7,#FFEDD5);border:2px dashed #F59E0B;border-radius:15px;padding:18px;margin:14px 0;text-align:center}
+.token-input{font-weight:900;letter-spacing:2px;text-align:center;font-size:18px;text-transform:uppercase}
+.badge-token{background:#EEF4FF;color:#071A3D;padding:4px 8px;border-radius:8px;font-weight:900;font-family:monospace}
+footer{background:#fff;border-top:1px solid var(--line);color:#64748B;text-align:center;padding:24px;font-size:13px}
+.ic{width:20px;height:20px;flex-shrink:0}.ic-lg{width:34px;height:34px}.ic-sm{width:16px;height:16px;flex-shrink:0}
+.icon-box{width:50px;height:50px;background:linear-gradient(180deg,#EEF4FF,#fff);border:1px solid #DCE8FF;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(29,78,216,.08)}
+.locked-box{background:#FEF3C7;border:1px solid #F59E0B;border-radius:18px;padding:22px;text-align:center}
+.warn-box{background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:12px;font-size:13px;color:#92400E;margin-top:12px;display:none}
+.identitas-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(15,30,58,.06);overflow:hidden;position:relative}
+.identitas-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#071A3D,#1D4ED8,#22C8E5)}
+.identitas-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#071A3D,#1D4ED8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;flex-shrink:0;border:3px solid #EEF4FF;box-shadow:0 8px 16px rgba(29,78,216,.25)}
+.identitas-info{flex:1;min-width:200px}
+.identitas-info small{color:#64748B;letter-spacing:1.5px;font-weight:900;font-size:11px}
+.identitas-info h3{color:#071A3D;font-size:21px;line-height:1.2;margin:2px 0;font-weight:900}
+.identitas-info p{color:#334155;font-size:14px;font-weight:700;display:flex;gap:7px;align-items:center}
+.identitas-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.pill{background:#EEF4FF;color:#1D4ED8;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:900}
+.pill-amber{background:#FEF3C7;color:#92400E;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:900}
+.pill-green{background:#DCFCE7;color:#166534;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:900}
+.identitas-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}@media(max-width:600px){.identitas-bottom{grid-template-columns:1fr}}
+.mini-stat{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:11px;text-align:center}.mini-stat small{color:#64748B;font-weight:800;letter-spacing:1px;font-size:11px}.mini-stat b{color:#071A3D;font-size:16px;display:block;margin-top:2px}
+.soal-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(15,30,58,.05)}
+.soal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.timer-kecil{background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-weight:900;font-size:13px;padding:6px 11px;border-radius:999px;white-space:nowrap;letter-spacing:1px;flex-shrink:0;display:inline-flex;gap:6px;align-items:center}
+.timer-kecil.merah{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.soal-gambar{background:linear-gradient(180deg,#F8FAFC,#EEF4FF);border:1px dashed #B9C9E8;border-radius:13px;padding:16px;text-align:center;font-size:14px;color:#475569;margin-bottom:12px;margin-top:13px;display:flex;gap:10px;align-items:center;justify-content:center}
+.opt{max-width:620px;margin-left:0;margin-right:auto}
+.opt label{display:flex;gap:9px;align-items:center;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:11px;padding:9px 11px;margin-top:8px;font-weight:600;font-size:14px;line-height:1.4;cursor:pointer;width:100%;transition:.15s}.opt label:hover{border-color:#93B4FF;background:#fff}
+.opt label span{flex:1}
+.opt label:has(input:checked){background:#EEF4FF;border-color:#1D4ED8}.opt label.terkunci{opacity:.55;cursor:not-allowed}.opt label.terpilih{opacity:1;border-color:#16A34A;background:#DCFCE7;box-shadow:0 4px 12px rgba(22,163,74,.15)}
+.opt input{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#1D4ED8}
+.btn-lanjut-wrap{max-width:620px;margin-left:0}
+.skor-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(15,30,58,.04)}
+.skor-bar{height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-top:8px}.skor-bar i{display:block;height:100%;background:linear-gradient(90deg,#16A34A,#22C55E);border-radius:999px}
+.persen-big{font-size:30px;font-weight:900;color:#071A3D}
+.page-head{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 14px rgba(15,30,58,.04)}
+.page-head h2{color:#071A3D;font-size:26px;letter-spacing:-.5px;display:flex;gap:10px;align-items:center}
+.list-sip{line-height:1.9;padding-left:0;list-style:none;margin-top:12px}.list-sip li{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:11px 13px;margin-top:8px;font-size:14px}
+.list-sip li b{color:#071A3D}
+.pembinaan-wrap{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;margin-bottom:18px;background:linear-gradient(135deg,#071A3D 0%,#12295E 55%,#0B3A6B 100%);color:#fff;box-shadow:0 16px 32px rgba(7,26,61,.22)}
+.pembinaan-wrap .bg-chart{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}
+.pembinaan-wrap .bg-chart svg{width:100%;height:100%;display:block}
+.pembinaan-content{position:relative;z-index:2}
+.pembinaan-wrap .section-title{color:#fff}
+.pembinaan-wrap p.sub{color:rgba(255,255,255,.82);margin-bottom:16px;font-size:14px}
+.pembinaan-wrap .grid5{position:relative;z-index:2}
+.closed-box{background:#FEE2E2;border:2px solid #FCA5A5;border-radius:18px;padding:26px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo-mark">M</div>
+<div class="logo">MARCOX PRODUCTION<small>ANALYSIS COMPETITION</small></div>
+<button class="hamburger" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
+<div class="drawer" id="drawer"><div class="close" onclick="toggleMenu(false)">X</div><h3 style="color:#071A3D;margin-bottom:12px">Menu</h3>
+<a onclick="go('home')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M12 3l10 9h-3v9h-6v-6H11v6H5v-9H2z"/></svg>Beranda</a>
+<a onclick="go('ketentuan')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M6 2h12v20H6zM8 6h8v2H8zM8 10h8v2H8z"/></svg>Ketentuan Lomba</a>
+<a onclick="go('info')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><circle cx="12" cy="12" r="10"/><path d="M11 10h2v6h-2zM11 7h2v2h-2z" fill="#fff"/></svg>Info</a>
+<a onclick="go('daftar')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 4h16v16H4zM7 8h10v2H7zM7 12h10v2H7z"/></svg>Pendaftaran + Token</a>
+<a onclick="go('lomba')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M6 2h12v3h4v2a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 16.92V20h3v2H8v-2h3v-3.08A6 6 0 0 1 7.42 12H7a5 5 0 0 1-5-5V5h4z"/></svg>Arena Lomba</a>
+<a onclick="go('skor')"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/></svg>Lihat Skor</a></div>
+
+<div id="home">
+<div class="hero"><div class="hero-inner">
+<div>
+<div class="badge"><i></i> MARCOX 2026 - PENDAFTARAN DIBUKA</div>
+<h1>Uji Kemampuan<br><span>Analisis</span> Kamu<br>Di Sini.</h1>
+<p>MARCOX 2026 SUDAH DIBUKA!</p>
+
+<p>Berani uji kemampuan analisis kamu?</p>
+40 Soal. 4 Bagian. 1 Soal 1 Halaman.
+
+<p>Sekali pilih jawaban, langsung TERKUNCI. Gak bisa ngulang!</p>
+
+<p>Lomba: 29 Desember 2026, 09.00 WIB</p>
+<p>Daftar tutup: 28 Desember 2026, 23.59 WIB</p>
+<p>Token muncul otomatis: 29 Des 2026, 09.00 WIB</p>
+ 
+<div class="hero-cta"><button class="btn-amber" id="btnDaftarHero" onclick="bukaDaftar()">Daftar Sekarang <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn-white" onclick="show('lomba')">Masuk Arena Lomba</button></div>
+<div class="mini-features"><div><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#22C8E5" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 1 Soal 1 Halaman</div><div><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#22C8E5" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Jawaban Terkunci</div><div><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#22C8E5" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> 40 Soal - 4 Bagian</div></div>
+</div>
+<div class="hero-card">
+<div style="display:flex;justify-content:space-between;align-items:start"><div><p style="font-size:12px;letter-spacing:1px;color:#64748B;font-weight:800">PENDAFTARAN DIBUKA</p><div class="big">Sisa Waktu<br>Token Muncul</div></div><div class="icon-box"><svg class="ic-lg" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M6 2h12v3h4v2a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 16.92V20h3v2H8v-2h3v-3.08A6 6 0 0 1 7.42 12H7a5 5 0 0 1-5-5V5h4z"/></svg></div></div>
+<p class="timer-label" style="margin-top:14px">TOKEN MUNCUL OTOMATIS - 29 DES 2026, 09.00 WIB</p>
+<div class="timer-grid">
+<div class="timer-box"><b id="cdD">00</b><span>HARI</span></div>
+<div class="timer-box"><b id="cdH">00</b><span>JAM</span></div>
+<div class="timer-box"><b id="cdM">00</b><span>MENIT</span></div>
+<div class="timer-box"><b id="cdS">00</b><span>DETIK</span></div>
+</div>
+<div style="margin-top:14px;font-size:14px;line-height:1.8"><b>Pelaksanaan:</b> 29 Desember 2026, 09.00 WIB<br><b>Pendaftaran Tutup:</b> 28 Desember 2026, 23.59 WIB<br><b>Token Muncul:</b> 29 Desember 2026, 09.00 WIB<br><b>Format:</b> 4 Bagian x 10 Soal = 40 Soal</div>
+<button class="btn-full" id="btnDaftarCard" style="margin-top:16px" onclick="bukaDaftar()">Ambil Token & Daftar</button>
+</div>
+</div></div>
+
+<div class="container">
+<div class="pembinaan-wrap">
+<div class="bg-chart"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22C8E5" stop-opacity="0.35"/><stop offset="100%" stop-color="#22C8E5" stop-opacity="0"/></linearGradient></defs><g stroke="rgba(255,255,255,.12)" stroke-width="1"><line x1="0" y1="60" x2="1000" y2="60"/><line x1="0" y1="120" x2="1000" y2="120"/><line x1="0" y1="180" x2="1000" y2="180"/><line x1="0" y1="240" x2="1000" y2="240"/></g><path d="M0 210 L100 190 L180 200 L260 150 L340 165 L430 120 L520 135 L600 90 L700 110 L800 70 L900 85 L1000 40 L1000 300 L0 300 Z" fill="url(#areaFill)"/><polyline points="0,210 100,190 180,200 260,150 340,165 430,120 520,135 600,90 700,110 800,70 900,85 1000,40" fill="none" stroke="#22C8E5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g><rect x="70" y="150" width="10" height="42" rx="2" fill="#22C55E"/><line x1="75" y1="138" x2="75" y2="205" stroke="#22C55E" stroke-width="2"/><rect x="170" y="120" width="10" height="38" rx="2" fill="#EF4444"/><line x1="175" y1="108" x2="175" y2="170" stroke="#EF4444" stroke-width="2"/><rect x="310" y="90" width="10" height="46" rx="2" fill="#22C55E"/><line x1="315" y1="78" x2="315" y2="148" stroke="#22C55E" stroke-width="2"/><rect x="480" y="70" width="10" height="40" rx="2" fill="#22C55E"/><line x1="485" y1="58" x2="485" y2="122" stroke="#22C55E" stroke-width="2"/><rect x="650" y="55" width="10" height="38" rx="2" fill="#EF4444"/><line x1="655" y1="43" x2="655" y2="105" stroke="#EF4444" stroke-width="2"/><rect x="820" y="35" width="10" height="44" rx="2" fill="#22C55E"/><line x1="825" y1="23" x2="825" y2="92" stroke="#22C55E" stroke-width="2"/><circle cx="1000" cy="40" r="5" fill="#FFB020"/><circle cx="1000" cy="40" r="10" fill="none" stroke="#FFB020" stroke-width="2"/></g><g fill="rgba(255,255,255,.75)" font-family="Arial" font-size="11"><text x="18" y="30">+12.4%</text><text x="880" y="28">TREND NAIK</text></g></svg></div>
+<div class="pembinaan-content">
+<div class="section-title"><svg class="ic" viewBox="0 0 24 24" fill="#FFB020"><path d="M6 2h12v3h4v2a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 16.92V20h3v2H8v-2h3v-3.08A6 6 0 0 1 7.42 12H7a5 5 0 0 1-5-5V5h4z"/></svg> Uang Pembinaan Bagi 5 Peserta Menang</div>
+<p class="sub">Uang pembinaan diberikan sebagai apresiasi dan motivasi belajar bagi 5 peserta menang. Bukan undian.</p>
+<div class="grid5">
+<div class="prize featured"><b>Peserta Menang 1</b><div class="amt">Uang Pembinaan</div><p style="color:#64748B;font-size:13px">+ Sertifikat</p></div>
+<div class="prize"><b>Peserta Menang 2</b><div class="amt">Uang Pembinaan</div><p style="color:#64748B;font-size:13px">+ Sertifikat</p></div>
+<div class="prize"><b>Peserta Menang 3</b><div class="amt">Uang Pembinaan</div><p style="color:#64748B;font-size:13px">+ Sertifikat</p></div>
+<div class="prize"><b>Peserta Menang 4</b><div class="amt">Uang Pembinaan</div><p style="color:#64748B;font-size:13px">+ Sertifikat</p></div>
+<div class="prize"><b>Peserta Menang 5</b><div class="amt">Uang Pembinaan</div><p style="color:#64748B;font-size:13px">+ Sertifikat</p></div>
+</div>
+</div>
+</div>
+
+<div class="section-title" style="margin-top:28px"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg> Pilih Kategori Lomba</div>
+<div class="grid3">
+<div class="kategori-card"><div class="icon-box"><svg class="ic-lg" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 5h16v14H4zM8 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM4 17l5-5 4 4 3-3 4 4H4z"/></svg></div><h3 style="color:#071A3D;margin:12px 0 4px">Analisis Gambar</h3><p style="color:#64748B;font-size:14px">Bedah gambar, temukan makna dan pola di baliknya.</p><button class="btn-primary" style="margin-top:14px" onclick="pilihKategori('Analisis Gambar')">Pilih Kategori <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="kategori-card"><div class="icon-box"><svg class="ic-lg" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/></svg></div><h3 style="color:#071A3D;margin:12px 0 4px">Analisis Grafik</h3><p style="color:#64748B;font-size:14px">Baca grafik dan diagram, ubah angka jadi kesimpulan.</p><button class="btn-primary" style="margin-top:14px" onclick="pilihKategori('Analisis Grafik')">Pilih Kategori <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="kategori-card"><div class="icon-box"><svg class="ic-lg" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M3 3h18v18H3zM7 8h10v2H7zM7 12h10v2H7zM7 16h6v2H7z"/></svg></div><h3 style="color:#071A3D;margin:12px 0 4px">Analisis Data</h3><p style="color:#64748B;font-size:14px">Olah data jadi insight yang tajam dan bisa dibuktikan.</p><button class="btn-primary" style="margin-top:14px" onclick="pilihKategori('Analisis Data')">Pilih Kategori <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+<div class="card" style="margin-top:20px"><h3 style="color:#071A3D;display:flex;gap:10px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Alur Lomba MARCOX</h3><p style="color:#64748B;margin-top:8px;line-height:1.9">1. Daftar sebelum 28 Des 2026 - 2. Token terkunci, baru muncul 29 Des 2026 jam 09.00 WIB - 3. Masukkan token - 4. Kerjakan 1 soal 1 halaman, pilih jawaban langsung terkunci, klik Lanjut (tanpa kembali) - 5. Tiap Bagian 10 soal, 5 menit, timer ngulang tiap bagian - 6. Selesai 40 soal - Klik Lihat Skor</p></div>
+</div>
+</div>
+
+<div id="ketentuan" class="container hidden">
+<div class="page-head"><h2><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M6 2h12v20H6zM8 6h8v2H8zM8 10h8v2H8z"/></svg> Ketentuan Lomba</h2><p style="color:#64748B;margin-top:6px">Baca dulu sebelum daftar, biar gak salah paham pas lomba.</p></div>
+<div class="card"><ul class="list-sip"><li><b>1. Data benar</b> - Peserta wajib mengisi formulir pendaftaran dengan data yang benar.</li><li><b>2. 1 perangkat 1x daftar</b> - Pendaftaran ganda akan didiskualifikasi.</li><li><b>3. IP tercatat</b> - Alamat IP peserta tercatat untuk mencegah kecurangan.</li><li><b>4. Pendaftaran tutup 28 Des 2026</b> - Setelah 28 Desember 2026 jam 23.59 WIB, pendaftaran otomatis tertutup.</li><li><b>5. Token muncul 29 Des 2026 jam 09.00 WIB</b> - Setelah daftar, token belum muncul. Token baru muncul otomatis tanggal 29 Desember 2026 jam 09.00 WIB.</li><li><b>6. 40 soal</b> - Soal terdiri dari 4 bagian, tiap bagian 10 soal, total 40 soal.</li><li><b>7. Jawaban terkunci</b> - Setiap soal tampil 1 halaman sendiri. Setelah pilih jawaban, jawaban langsung terkunci dan tidak bisa diubah.</li><li><b>8. Gak bisa kembali</b> - Setelah klik Lanjut, tidak bisa kembali ke soal sebelumnya.</li><li><b>9. Timer 5 menit</b> - Tiap bagian diberi waktu 5 menit. Timer kecil ada di pojok kanan soal. Jika waktu habis, otomatis pindah ke bagian berikutnya.</li><li><b>10. Keputusan juri final</b> - Keputusan juri bersifat final dan tidak bisa diganggu gugat.</li></ul></div></div>
+
+<div id="info" class="container hidden">
+<div class="page-head"><h2><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><circle cx="12" cy="12" r="10"/><path d="M11 10h2v6h-2zM11 7h2v2h-2z" fill="#fff"/></svg> Informasi Kompetisi</h2><p style="color:#64748B;margin-top:6px">Semua info penting lomba ada di sini.</p></div>
+<div class="card"><p style="line-height:2"><b>Pendaftaran:</b> Dibuka - 28 Des 2026, 23.59 WIB<br><b>Pendaftaran Tutup Otomatis:</b> 28 Desember 2026, 23.59 WIB<br><b>Token Muncul Otomatis:</b> 29 Desember 2026, 09.00 WIB<br><b>Pelaksanaan Lomba:</b> 29 Desember 2026, 09.00 WIB<br><b>Format Soal:</b> 4 Bagian x 10 Soal = 40 Soal, 1 Soal 1 Halaman<br><b>Waktu:</b> 5 menit per bagian, timer kecil di pojok soal</p><h3 style="margin-top:16px;color:#071A3D;display:flex;gap:8px;align-items:center"><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/></svg> Sistem Penilaian</h3><p style="margin-top:8px;line-height:1.9">Jawaban benar per soal = 2 poin. Total maksimal 80 poin (40 soal x 2).<br>Per bagian: benar 10 dari 10 = 100%, benar 5 dari 10 = 50%, dst. Jawaban yang sudah dipilih tidak bisa diubah.</p></div></div>
+
+<div id="daftar" class="container hidden">
+<div class="page-head"><h2><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 4h16v16H4zM7 8h10v2H7zM7 12h10v2H7z"/></svg> Formulir Pendaftaran</h2><p style="color:#64748B;margin-top:6px">Pendaftaran tutup otomatis 28 Des 2026. Token baru muncul 29 Des 2026 jam 09.00 WIB.</p></div>
+<div id="tutupBox" class="card" style="display:none"><div class="closed-box"><h2 style="color:#991B1B">Pendaftaran Sudah Ditutup</h2><p style="margin-top:8px;color:#7F1D1D">Pendaftaran MARCOX sudah ditutup otomatis tanggal 28 Desember 2026 jam 23.59 WIB.<br>Token akan muncul tanggal 29 Desember 2026 jam 09.00 WIB untuk peserta yang sudah daftar.</p><button class="btn-full" style="margin-top:14px" onclick="show('lomba')">Cek Token Saya - Arena Lomba</button></div></div>
+<div class="card" id="formCard"><p id="msg" style="font-weight:800"></p>
+<div id="warnIP" class="warn-box"></div>
+<label>Nama Lengkap *</label><input id="nama" placeholder="Contoh: Choki Zunianto"><label>Username / Nama Panggilan *</label><input id="username" placeholder="Contoh: choki"><label>Email Aktif *</label><input id="email" type="email" placeholder="nama@gmail.com"><label>Nomor WhatsApp *</label><input id="wa" placeholder="08xxxxxxxxxx"><label>Kota / Daerah Asal *</label><input id="kota" placeholder="Pontianak"><label>Umur *</label><input id="umur" type="number" placeholder="17">
+<label>Kategori Lomba *</label><select id="kategori"><option value="">-- Pilih Kategori Lomba --</option><option>Analisis Gambar</option><option>Analisis Grafik</option><option>Analisis Data</option></select>
+<label>Alasan Mengikuti *</label><textarea id="alasan" rows="4" placeholder="Ceritakan kenapa kamu mau ikut..."></textarea>
+<label style="font-weight:600"><input type="checkbox" id="setuju" style="width:auto"> Saya setuju dengan ketentuan lomba *</label>
+<button class="btn-full" id="btnSubmit" style="margin-top:14px" onclick="submitForm()">Daftar Sekarang <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p id="statusKirim" style="font-size:13px;color:#64748B;margin-top:10px"></p><p style="font-size:11px;color:#94A3B8;margin-top:6px">IP terdeteksi: <span id="ipTampil">Mendeteksi...</span></p></div>
+<div class="card" id="sudahDaftarCard" style="display:none"><div class="locked-box"><h2 style="color:#92400E">Kamu Sudah Terdaftar!</h2><p style="margin-top:8px">Perangkat ini sudah pernah mendaftar. 1 perangkat hanya boleh daftar 1x.</p><p style="margin-top:12px"><b>Nama:</b> <span id="sudahNama"></span><br><b>Email:</b> <span id="sudahEmail"></span><br><b>Kategori:</b> <span id="sudahKategori"></span><br><b>IP:</b> <span id="sudahIP"></span></p>
+<!-- TOKEN TERKUNCI SAMPAI 29 DES -->
+<div id="sudahTokenLocked" class="token-locked"><b style="color:#92400E">TOKEN TERKUNCI</b><br><span style="font-size:13px;color:#92400E">Token akan muncul otomatis tanggal 29 Desember 2026, 09.00 WIB</span><div class="timer-grid" style="margin-top:12px"><div class="timer-box"><b id="sudahCdD">00</b><span>HARI</span></div><div class="timer-box"><b id="sudahCdH">00</b><span>JAM</span></div><div class="timer-box"><b id="sudahCdM">00</b><span>MENIT</span></div><div class="timer-box"><b id="sudahCdS">00</b><span>DETIK</span></div></div></div>
+<div id="sudahTokenBox" style="display:none"><div class="token-box" id="sudahToken">MARCOX-XXXXXX</div><button class="btn-amber" onclick="copyToken()">Salin Token</button><br><br></div>
+<button class="btn-full" onclick="show('lomba')">Masuk Arena Lomba <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+</div>
+
+<div id="sukses" class="container hidden"><div class="card success"><h2 style="color:#071A3D;display:flex;gap:10px;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Pendaftaran Berhasil!</h2><p>Terima kasih telah mendaftar di MARCOX.</p>
+<!-- TOKEN DI SUKSES - TERKUNCI SAMPAI 29 DES -->
+<div id="suksesTokenLocked" class="token-locked"><b style="color:#92400E;font-size:18px">TOKEN KAMU TERKUNCI</b><br><span style="font-size:14px;color:#92400E">Token belum muncul. Token akan muncul otomatis tanggal 29 Desember 2026, 09.00 WIB.<br>Simpan halaman ini, balik lagi tanggal 29 jam 09.00 WIB.</span><div class="timer-grid" style="max-width:420px;margin:14px auto 0"><div class="timer-box"><b id="suksesCdD">00</b><span>HARI</span></div><div class="timer-box"><b id="suksesCdH">00</b><span>JAM</span></div><div class="timer-box"><b id="suksesCdM">00</b><span>MENIT</span></div><div class="timer-box"><b id="suksesCdS">00</b><span>DETIK</span></div></div></div>
+<div id="suksesTokenBox" style="display:none"><p><b>TOKEN KAMU - SIMPAN BAIK-BAIK!</b></p><div class="token-box" id="tokenTampil">MARCOX-XXXXXX</div><button class="btn-amber" onclick="copyToken()">Salin Token</button></div>
+<p style="font-size:13px;margin-top:12px;color:#64748B">Pendaftaran tutup 28 Des 2026. Token muncul 29 Des 2026 jam 09.00 WIB. Gunakan token untuk masuk Arena Lomba.</p><button class="btn-full" style="margin-top:14px" onclick="show('lomba')">Masuk Arena Lomba <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+
+<div id="lomba" class="container hidden">
+<div class="page-head"><h2><svg class="ic" viewBox="0 0 24 24" fill="#FFB020"><path d="M6 2h12v3h4v2a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 16.92V20h3v2H8v-2h3v-3.08A6 6 0 0 1 7.42 12H7a5 5 0 0 1-5-5V5h4z"/></svg> Arena Lomba</h2><p style="color:#64748B;margin-top:6px">Token muncul otomatis 29 Desember 2026, 09.00 WIB. Lomba: 29 Desember 2026, 09.00 WIB.</p></div>
+<div id="arenaLockedBox" class="card" style="display:none"><div class="token-locked"><b style="color:#92400E;font-size:18px">ARENA BELUM DIBUKA</b><br><span style="font-size:14px;color:#92400E">Token dan Arena Lomba baru dibuka tanggal 29 Desember 2026, 09.00 WIB.<br>Kamu sudah terdaftar, tunggu sampai timer ini habis.</span><div class="timer-grid" style="max-width:420px;margin:14px auto 0"><div class="timer-box"><b id="arenaCdD">00</b><span>HARI</span></div><div class="timer-box"><b id="arenaCdH">00</b><span>JAM</span></div><div class="timer-box"><b id="arenaCdM">00</b><span>MENIT</span></div><div class="timer-box"><b id="arenaCdS">00</b><span>DETIK</span></div></div></div></div>
+<div class="card" id="tokenCard"><p style="color:#64748B">Token otomatis terisi kalo kamu daftar di perangkat ini dan sudah tanggal 29 Des 2026 jam 09.00 WIB.</p>
+<div id="tokenInfoBox" style="background:#EEF4FF;border:1px solid #DCE8FF;border-radius:12px;padding:12px;margin-bottom:12px;display:none"><b>Token kamu terdeteksi:</b> <span id="tokenTerdeteksi" class="badge-token"></span><br><button class="btn-full" style="margin-top:10px" onclick="masukOtomatis()">Masuk Otomatis Dengan Token Ini</button></div>
+<label>Token Kamu *</label><input id="inputToken" class="token-input" placeholder="MARCOX-XXXXXX" autocomplete="off">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn-small" onclick="isiTokenSaya()">Isi Token Saya</button><button class="btn-small" onclick="salinTokenArena()">Salin Token</button><button class="btn-small" onclick="hapusTokenArena()">Hapus Token</button></div>
+<p id="msgToken" style="font-weight:800;margin-top:10px"></p><button class="btn-full" onclick="cekToken()">Konfirmasi Token & Mulai Lomba <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p style="font-size:12px;color:#64748B;margin-top:8px">Setelah token dikonfirmasi, form ini hilang dan diganti Identitas + Soal.</p></div>
+
+<div id="arena" class="hidden">
+<div class="identitas-card">
+<div class="identitas-top">
+<div class="avatar" id="avatarHuruf">C</div>
+<div class="identitas-info">
+<small>IDENTITAS PESERTA • TER VERIFIKASI</small>
+<h3 id="namaPesertaArena">-</h3>
+<p><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <span id="nomorPesertaArena">-</span></p>
+<div class="identitas-badges"><span class="pill" id="kategoriArena">-</span><span class="pill-amber">Token: <span id="tokenArena">-</span></span><span class="pill-green">Sedang Mengerjakan</span></div>
+</div>
+</div>
+<div class="identitas-bottom">
+<div class="mini-stat"><small>SOAL SAAT INI</small><b id="statSoal">Soal 1 / 40</b></div>
+<div class="mini-stat"><small>BAGIAN</small><b id="statBagian">Bagian 1 dari 4</b></div>
+<div class="mini-stat"><small>SUDAH DIJAWAB</small><b id="statTerjawab">0 / 40 Soal</b></div>
+</div>
+</div>
+
+<div id="soalSatuHalaman"></div>
+<div class="btn-lanjut-wrap"><button class="btn-full" id="btnLanjut" onclick="klikLanjut()">Lanjut <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<p id="msgJawaban" style="font-weight:800;text-align:left;margin-top:10px;max-width:620px"></p>
+<p style="font-size:12px;color:#64748B;margin-top:8px;text-align:left;max-width:620px">Pilih jawaban dulu baru klik Lanjut. Setelah pilih, jawaban terkunci dan tidak bisa diubah. Setelah Lanjut, tidak bisa kembali ke soal ini.</p>
+</div>
+
+<div id="selesaiSemua" class="hidden"><div class="card success"><h2 style="color:#071A3D;display:flex;gap:10px;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> Semua Soal Selesai!</h2><p>Terima kasih, <b id="namaSelesai"></b>. Kamu sudah menyelesaikan 40 soal (4 bagian).</p><div style="background:#EEF4FF;border-radius:14px;padding:16px;margin:14px 0"><b style="font-size:22px">Skor Kamu: <span id="skorAkhir">0</span> / 80</b><br><span style="font-size:13px;color:#64748B">Benar <span id="benarAkhir">0</span> dari 40 soal</span></div><p style="font-size:13px;color:#64748B">Jawaban sudah terkirim ke panitia.</p><button class="btn-full" style="margin-top:14px" onclick="show('skor')">Lihat Skor <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><br><button class="btn-white" style="width:100%;justify-content:center;margin-top:10px" onclick="show('home')">Kembali ke Beranda</button></div></div>
+</div>
+
+<div id="skor" class="container hidden">
+<div class="page-head"><h2><svg class="ic" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/></svg> Lihat Skor - Hasil Per Bagian</h2><p style="color:#64748B;margin-top:6px">Nama: <b id="skorNama" style="color:#071A3D">-</b> &nbsp;|&nbsp; Nomor: <b id="skorNomor" style="color:#071A3D">-</b> &nbsp;|&nbsp; Kategori: <b id="skorKategori" style="color:#071A3D">-</b></p></div>
+<div class="card">
+<div style="background:linear-gradient(180deg,#EEF4FF,#fff);border:1px solid #DCE8FF;border-radius:16px;padding:18px;text-align:center"><b style="font-size:26px">Total: <span id="skorTotal">0</span> / 80</b><br><span style="font-size:14px">Benar <span id="skorTotalBenar">0</span> dari 40 soal = <b id="skorTotalPersen">0%</b></span><div class="skor-bar" style="margin-top:12px"><i id="skorTotalBar" style="width:0%"></i></div></div>
+<div id="skorPerBagian" style="margin-top:16px"></div>
+<p style="font-size:12px;color:#64748B;margin-top:10px">Cara hitung per bagian: Benar / 10 x 100%. Contoh: Bagian 1 benar 8 dari 10 = 80%.</p>
+<button class="btn-full" style="margin-top:14px" onclick="show('home')">Kembali ke Beranda</button>
+<button class="btn-white" style="width:100%;justify-content:center;margin-top:10px" onclick="show('lomba')">Kembali ke Arena</button>
+</div>
+</div>
+
+<footer><b style="color:#071A3D">MARCOX COMPETITION ANALYSIS 2026</b><br>Pendaftaran tutup: 28 Desember 2026 • Token muncul: 29 Desember 2026, 09.00 WIB • Lomba: 29 Desember 2026, 09.00 WIB • Desain orisinal MARCOX</footer>
+<iframe name="hidden_iframe" style="display:none"></iframe>
+
+<script>
+const ADMIN_EMAIL="choqzshop@gmail.com"; let tokenTerakhir=""; let MY_IP="Belum terdeteksi";
+const TOKEN_REVEAL=new Date('2026-12-29T09:00:00').getTime();
+const REG_CLOSE=new Date('2026-12-28T23:59:59').getTime();
+function tokenSudahMuncul(){ return Date.now()>=TOKEN_REVEAL; }
+function pendaftaranTutup(){ return Date.now()>REG_CLOSE; }
+function updateTokenVisibility(){
+  const muncul=tokenSudahMuncul();
+  const suksesLocked=document.getElementById('suksesTokenLocked');
+  const suksesBox=document.getElementById('suksesTokenBox');
+  if(suksesLocked) suksesLocked.style.display=muncul?'none':'block';
+  if(suksesBox) suksesBox.style.display=muncul?'block':'none';
+  const sudahLocked=document.getElementById('sudahTokenLocked');
+  const sudahBox=document.getElementById('sudahTokenBox');
+  if(sudahLocked) sudahLocked.style.display=muncul?'none':'block';
+  if(sudahBox) sudahBox.style.display=muncul?'block':'none';
+  const arenaLocked=document.getElementById('arenaLockedBox');
+  const tokenCard=document.getElementById('tokenCard');
+  if(!pesertaAktif){
+    if(arenaLocked) arenaLocked.style.display=muncul?'none':'block';
+    if(tokenCard) tokenCard.style.display=muncul?'block':'none';
+  } else {
+    if(arenaLocked) arenaLocked.style.display='none';
+  }
+  const tutupBox=document.getElementById('tutupBox');
+  const formCard=document.getElementById('formCard');
+  const sudahCard=document.getElementById('sudahDaftarCard');
+  const mine=sudahDaftar();
+  if(pendaftaranTutup() && !mine){
+    if(tutupBox) tutupBox.style.display='block';
+    if(formCard) formCard.style.display='none';
+    if(sudahCard) sudahCard.style.display='none';
+  } else if(!mine){
+    if(tutupBox) tutupBox.style.display='none';
+  }
+  const btnHero=document.getElementById('btnDaftarHero');
+  const btnCard=document.getElementById('btnDaftarCard');
+  if(pendaftaranTutup() && !mine){
+    if(btnHero) btnHero.innerText='Pendaftaran Ditutup - Cek Token 29 Des';
+    if(btnCard) btnCard.innerText='Pendaftaran Ditutup - Cek Token 29 Des';
+  }
+  if(muncul && tokenTerakhir){
+    const el=document.getElementById('tokenTampil'); if(el) el.innerText=tokenTerakhir;
+    const el2=document.getElementById('sudahToken'); if(el2) el2.innerText=tokenTerakhir;
+  }
+}
+const NAMA_BAGIAN=["Bagian 1 - Analisis Grafik","Bagian 2 - Analisis Data","Bagian 3 - Analisis Gambar Lanjutan","Bagian 4 - Analisis Campuran"];
+const TOTAL_SOAL=40; const TOTAL_BAGIAN=4;
+const SVG_BAR='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 20V10h4v10H4zM10 20V4h4v16h-4zM16 20v-7h4v7h-4z"/></svg>';
+const SVG_LINE='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><circle cx="3" cy="17" r="1.5" fill="#1D4ED8"/><circle cx="9" cy="11" r="1.5" fill="#1D4ED8"/><circle cx="13" cy="15" r="1.5" fill="#1D4ED8"/><circle cx="21" cy="7" r="1.5" fill="#1D4ED8"/></svg>';
+const SVG_PIE='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M12 3a9 9 0 1 0 9 9H12z"/><path d="M13 3a9 9 0 0 1 8 8h-8z" fill="#22C8E5"/></svg>';
+const SVG_DATA='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>';
+const SVG_IMG='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 5h16v14H4zM8 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM4 17l5-5 4 4 3-3 4 4H4z"/></svg>';
+const SVG_DROP='<svg class="ic-sm" viewBox="0 0 24 24" fill="#22C8E5"><path d="M12 2l6 10a6 6 0 0 1-12 0z"/></svg>';
+const SVG_EYE='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const SVG_USERS='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><circle cx="8" cy="8" r="4"/><path d="M2 20a6 6 0 0 1 12 0z"/><circle cx="17" cy="9" r="3"/><path d="M15 14a5 5 0 0 1 7 4"/></svg>';
+const SVG_CHECK='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>';
+const SVG_LAMP='<svg class="ic-sm" viewBox="0 0 24 24" fill="#FFB020"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>';
+const SVG_DOC='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M6 2h9l5 5v15H6zM14 2v5h5"/></svg>';
+const SVG_CAR='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 16l2-6a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 6M4 16h16M4 16v4h2v-2h12v2h2v-4"/></svg>';
+const SVG_AXE='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2"><path d="M4 20L14 4l4 2L8 20zM14 4l3-1 3 3-1 3"/></svg>';
+const SVG_ROAD='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M8 3l-2 18M16 3l2 18M12 7v2M12 12v2M12 17v2"/></svg>';
+const SVG_SHOP='<svg class="ic-sm" viewBox="0 0 24 24" fill="#1D4ED8"><path d="M4 7l1-3h14l1 3M4 7v12h16V7M9 11v6M15 11v6"/></svg>';
+const SVG_PHONE='<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+const BANK_SOAL=[
+ [{q:"Grafik batang: Jan 8jt, Feb 6jt, Mar 4.8jt. Trennya?",img:SVG_BAR+" Grafik Batang: Jan 8jt | Feb 6jt | Mar 4.8jt - Batang makin pendek.",o:["Naik terus","Turun terus","Stabil","Naik turun tidak jelas"],k:1},{q:"Dari data di atas, penurunan Feb ke Mar adalah?",img:SVG_BAR+" Grafik: Feb 6jt ke Mar 4.8jt",o:["Rp 1,2jt","Rp 2jt","Rp 3jt","Rp 800rb"],k:0},{q:"Grafik garis yang terus menanjak artinya?",img:SVG_LINE+" Grafik Garis: Garis naik terus dari kiri ke kanan.",o:["Data menurun","Data meningkat","Data diam","Data hilang"],k:1},{q:"Diagram lingkaran menunjukkan 50% suka sepak bola. Artinya?",img:SVG_PIE+" Diagram Lingkaran: 50% Sepak Bola, 50% Lainnya.",o:["Separuh responden suka sepak bola","Semua suka sepak bola","Tidak ada yang suka","Hanya 1 orang suka"],k:0},{q:"Jika grafik penjualan Sabtu 45 dan Senin 20, kesimpulannya?",img:SVG_BAR+" Grafik: Sabtu 45, Senin 20.",o:["Senin lebih ramai","Sabtu lebih ramai dari Senin","Sama ramainya","Tidak bisa disimpulkan"],k:1},{q:"Grafik yang paling cocok untuk melihat tren dari waktu ke waktu adalah?",img:SVG_LINE+" Contoh grafik tren dari waktu ke waktu.",o:["Diagram lingkaran","Grafik garis / batang","Tabel kosong","Gambar kartun"],k:1},{q:"Pada grafik, sumbu X biasanya menunjukkan?",img:SVG_BAR+" Grafik: Sumbu X di bawah, Sumbu Y di samping.",o:["Nilai / jumlah","Waktu / kategori","Warna","Judul saja"],k:1},{q:"Jika batang tertinggi ada di bulan Desember, artinya?",img:SVG_BAR+" Grafik Batang: Batang Desember paling tinggi.",o:["Desember paling rendah","Desember paling tinggi","Desember tidak ada data","Desember sama saja"],k:1},{q:"Penurunan 8jt ke 4.8jt dalam 2 bulan adalah penurunan sebesar?",img:SVG_BAR+" Grafik: 8jt ke 4.8jt",o:["20%","30%","40%","50%"],k:2},{q:"Fungsi utama grafik adalah?",img:SVG_BAR+" Contoh grafik yang rapi.",o:["Membuat pusing","Menyajikan data agar mudah dibaca dan dianalisis","Menyembunyikan data","Menghias laporan saja"],k:1}],
+ [{q:"Data: 20, 15, 25, 10, 30, 45, 50. Nilai tertinggi adalah?",img:SVG_DATA+" Data: 20, 15, 25, 10, 30, 45, 50",o:["20","30","45","50"],k:3},{q:"Dari data di atas, rata-rata (total 195 / 7) kira-kira?",img:SVG_DATA+" Data: Total 195 dibagi 7 hari.",o:["10","20","28","50"],k:2},{q:"Data penjualan paling tinggi terjadi pada hari?",img:SVG_DATA+" Data: Minggu 50 paling tinggi.",o:["Kamis (10)","Minggu (50)","Selasa (15)","Senin (20)"],k:1},{q:"Jika data menunjukkan penjualan akhir pekan selalu tinggi, strategi yang tepat?",img:SVG_BAR+" Data: Sabtu-Minggu selalu tinggi.",o:["Tutup toko akhir pekan","Tambah stok dan promo akhir pekan","Kurangi stok akhir pekan","Tidak usah jualan"],k:1},{q:"Rata-rata berguna untuk?",img:SVG_DATA+" Contoh perhitungan rata-rata.",o:["Melihat gambaran umum data","Menyembunyikan data","Membuat data hilang","Tidak ada gunanya"],k:0},{q:"Data yang paling rendah (10) terjadi pada?",img:SVG_DATA+" Data: Nilai 10 paling rendah.",o:["Kamis","Minggu","Sabtu","Rabu"],k:0},{q:"Selisih tertinggi dan terendah dari data di atas adalah?",img:SVG_DATA+" Data: Tertinggi 50, Terendah 10.",o:["10","20","40","50"],k:2},{q:"Jika ingin meningkatkan penjualan hari sepi, yang dilakukan?",img:SVG_LINE+" Data: Hari sepi penjualan rendah.",o:["Naikkan harga seenaknya","Beri promo / diskon di hari sepi","Tutup toko","Diam saja"],k:1},{q:"Mengolah data sebelum mengambil keputusan bertujuan agar?",img:SVG_DATA+" Data diolah dulu sebelum diputuskan.",o:["Keputusan asal-asalan","Keputusan berbasis bukti, bukan tebakan","Keputusan lebih lama saja","Keputusan salah"],k:1},{q:"Kesimpulan dari data harus didukung oleh?",img:SVG_DATA+" Data sebagai bukti kesimpulan.",o:["Perasaan saja","Bukti / angka dari data","Tebakan","Cerita orang"],k:1}],
+ [{q:"Gambar menunjukkan hutan gundul setelah penebangan. Dampak jangka panjangnya?",img:SVG_AXE+" Gambar: Hutan gundul, tidak ada pohon.",o:["Udara makin segar","Banjir dan longsor makin mudah terjadi","Hewan makin banyak","Tanah makin subur"],k:1},{q:"Foto jalan rusak dan berlubang menyebabkan?",img:SVG_ROAD+" Gambar: Jalan rusak berlubang.",o:["Kendaraan makin cepat","Kecelakaan makin mudah terjadi","Jalan makin bagus","Tidak ada efek"],k:1},{q:"Gambar pasar yang bersih dan tertata menunjukkan?",img:SVG_SHOP+" Gambar: Pasar bersih dan tertata rapi.",o:["Pengelola tidak peduli","Pengelolaan pasar yang baik","Pasar sepi","Pasar tutup"],k:1},{q:"Jika gambar menunjukkan anak belajar sambil bermain HP, analisis yang bijak?",img:SVG_PHONE+" Gambar: Anak belajar sambil main HP.",o:["HP selalu buruk","Perlu aturan waktu dan pengawasan agar belajar fokus","HP harus dibuang","Anak tidak boleh belajar"],k:1},{q:"Gambar kampanye hemat air bertujuan?",img:SVG_DROP+" Gambar: Poster Hemat Air.",o:["Mengajak boros air","Mengajak menghemat air","Mengajak bermain air","Tidak ada tujuan"],k:1},{q:"Sebuah infografis yang rapi dan jelas akan membuat pembaca?",img:SVG_DOC+" Gambar: Infografis rapi dan jelas.",o:["Bingung","Lebih mudah memahami informasi","Malas membaca","Tidak peduli"],k:1},{q:"Gambar dua sisi jalan, satu macet satu lancar, menunjukkan?",img:SVG_CAR+" Gambar: Satu sisi macet, satu sisi lancar.",o:["Semua jalan macet","Arus kendaraan tidak seimbang","Tidak ada kendaraan","Jalan rusak semua"],k:1},{q:"Dalam menganalisis gambar, yang pertama dilakukan adalah?",img:SVG_EYE+" Gambar yang harus diamati detailnya.",o:["Langsung menyimpulkan","Mengamati detail gambar dengan teliti","Menutup mata","Menebak saja"],k:1},{q:"Gambar yang menunjukkan gotong royong membersihkan lingkungan adalah contoh?",img:SVG_USERS+" Gambar: Warga gotong royong bersih-bersih.",o:["Sikap individualis","Sikap peduli dan kerja sama","Sikap malas","Sikap acuh"],k:1},{q:"Kesimpulan analisis gambar yang baik harus?",img:SVG_IMG+" Gambar yang harus disimpulkan.",o:["Sesuai dengan isi gambar dan masuk akal","Mengarang bebas","Berlawanan dengan gambar","Tidak ada bukti"],k:0}],
+ [{q:"Manakah yang termasuk data?",img:SVG_DATA+" Contoh data: angka penjualan, jumlah pengunjung.",o:["Angka penjualan, jumlah pengunjung, hasil survei","Warna baju saja","Nama jalan saja","Tidak ada yang termasuk data"],k:0},{q:"Jika grafik naik tapi gambar menunjukkan jalan rusak, kesimpulan yang hati-hati adalah?",img:SVG_BAR+" Gambar jalan rusak, grafik naik.",o:["Semua baik-baik saja","Perlu cek data lain, jangan hanya lihat satu grafik","Grafik pasti salah","Gambar pasti salah"],k:1},{q:"Analisis yang baik selalu?",img:SVG_CHECK+" Analisis dengan bukti.",o:["Pakai bukti, bukan hanya opini","Pakai opini saja","Tanpa bukti","Asal cepat selesai"],k:0},{q:"Solusi yang baik harus?",img:SVG_LAMP+" Solusi yang jelas dan bisa dilakukan.",o:["Jelas, bisa dilakukan, dan ada alasannya","Tidak jelas","Tidak bisa dilakukan","Tanpa alasan"],k:0},{q:"Jika data menunjukkan pengunjung turun 40%, langkah pertama?",img:SVG_LINE+" Data: Pengunjung turun 40%.",o:["Langsung menyalahkan orang lain","Cari penyebab dari data dan fakta","Tutup usaha langsung","Tidak peduli"],k:1},{q:"Grafik, gambar, dan data saling melengkapi karena?",img:SVG_DATA+" Grafik, gambar, data bersama.",o:["Masing-masing memberi sudut pandang berbeda","Semuanya sama saja","Semuanya tidak penting","Hanya untuk hiasan"],k:0},{q:"Presentasi hasil analisis yang baik harus?",img:SVG_DOC+" Presentasi rapi dan jelas.",o:["Rapi, jelas, dan mudah dipahami","Berantakan","Penuh tulisan tanpa jeda","Tidak ada kesimpulan"],k:0},{q:"Jika ada 40 soal dan tiap soal benar bernilai 2, nilai maksimal adalah?",img:SVG_DATA+" 40 soal x 2 poin.",o:["40","80","25","200"],k:1},{q:"Dalam lomba analisis, yang paling dinilai adalah?",img:SVG_CHECK+" Lomba analisis.",o:["Kecepatan mencontek","Kemampuan berpikir, menganalisis, dan memberi solusi","Keberuntungan","Hafalan saja"],k:1},{q:"Setelah analisis selesai, yang harus dibuat adalah?",img:SVG_CHECK+" Analisis selesai.",o:["Kesimpulan dan rencana aksi","Langsung lupa","Tidak ada tindak lanjut","Menyalahkan data"],k:0}]
+];
+let bagianAktif=0, soalKeDalamBagian=0, jawabanUser={}, timerInterval=null, sisaDetik=300, pesertaAktif=null, hasilTerakhir=null;
+async function ambilIP(){ try{const r=await fetch('https://api.ipify.org?format=json'); const j=await r.json(); MY_IP=j.ip;}catch(e){try{const r2=await fetch('https://api64.ipify.org?format=json'); const j2=await r2.json(); MY_IP=j2.ip;}catch(e2){MY_IP='Tidak terdeteksi';}} const el=document.getElementById('ipTampil'); if(el) el.innerText=MY_IP; cekIPDuplikat(); }
+function cekIPDuplikat(){ if(!MY_IP||MY_IP==='Belum terdeteksi'||MY_IP==='Tidak terdeteksi')return; const all=getData(); const sama=all.filter(p=>p.ip===MY_IP); const warn=document.getElementById('warnIP'); if(sama.length>0&&warn){warn.style.display='block'; warn.innerHTML='Peringatan: IP kamu <b>'+MY_IP+'</b> sudah pernah dipakai mendaftar oleh <b>'+sama.length+' akun</b>.';}}
+function toggleMenu(o){document.getElementById('drawer').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o)}
+function go(id){toggleMenu(false);show(id)}
+function show(id){['home','ketentuan','info','daftar','sukses','skor','lomba'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);updateTokenVisibility();if(id==='daftar')cekSudahDaftar();if(id==='lomba')siapkanTokenArena();if(id==='skor')renderSkor();}
+function getData(){return JSON.parse(localStorage.getItem('marcox_peserta')||'[]')}
+function saveData(d){localStorage.setItem('marcox_peserta',JSON.stringify(d))}
+function sudahDaftar(){return JSON.parse(localStorage.getItem('marcox_my_pendaftaran')||'null')}
+function bukaDaftar(){if(pendaftaranTutup() && !sudahDaftar()){show('daftar');return}if(sudahDaftar()){show('daftar');return}show('daftar')}
+function cekSudahDaftar(){const mine=sudahDaftar(); const form=document.getElementById('formCard'); const locked=document.getElementById('sudahDaftarCard'); const tutupBox=document.getElementById('tutupBox'); if(mine){if(tutupBox) tutupBox.style.display='none';form.style.display='none';locked.style.display='block';document.getElementById('sudahNama').innerText=mine.nama;document.getElementById('sudahEmail').innerText=mine.email;document.getElementById('sudahKategori').innerText=mine.kategori;document.getElementById('sudahIP').innerText=mine.ip||'-';tokenTerakhir=mine.token;if(tokenSudahMuncul()){document.getElementById('sudahToken').innerText=mine.token;}document.getElementById('btnDaftarHero').innerText='Sudah Terdaftar - Lihat Token';document.getElementById('btnDaftarCard').innerText='Sudah Terdaftar - Lihat Token';}else if(pendaftaranTutup()){if(tutupBox) tutupBox.style.display='block';form.style.display='none';locked.style.display='none';}else{form.style.display='block';locked.style.display='none';if(tutupBox) tutupBox.style.display='none';cekIPDuplikat();} updateTokenVisibility();}
+function buatToken(){const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let t="";for(let i=0;i<6;i++)t+=c[Math.floor(Math.random()*c.length)];return "MARCOX-"+t}
+function copyToken(){if(!tokenSudahMuncul()){alert('Token belum muncul! Token baru muncul 29 Desember 2026 jam 09.00 WIB.');return}if(!tokenTerakhir){alert('Belum ada token!');return}navigator.clipboard.writeText(tokenTerakhir);alert('Token tersalin: '+tokenTerakhir)}
+function pilihKategori(k){if(sudahDaftar()){show('daftar');return}if(pendaftaranTutup()){show('daftar');return}show('daftar');document.getElementById('kategori').value=k}
+function normalisasiToken(v){return v.toUpperCase().replace(/\s+/g,'').replace(/[^A-Z0-9-]/g,'')}
+function siapkanTokenArena(){
+  updateTokenVisibility();
+  if(pesertaAktif){ document.getElementById('tokenCard').classList.add('hidden'); document.getElementById('arena').classList.remove('hidden'); return; }
+  if(!tokenSudahMuncul()){
+    document.getElementById('arenaLockedBox').style.display='block';
+    document.getElementById('tokenCard').style.display='none';
+    return;
+  }
+  document.getElementById('arenaLockedBox').style.display='none';
+  document.getElementById('tokenCard').style.display='block';
+  const mine=sudahDaftar(); const box=document.getElementById('tokenInfoBox'); const inp=document.getElementById('inputToken');
+  if(mine){box.style.display='block';document.getElementById('tokenTerdeteksi').innerText=mine.token;tokenTerakhir=mine.token;if(!inp.value)inp.value=mine.token;}
+  else{const saved=localStorage.getItem('marcox_login_token'); if(saved) inp.value=saved; box.style.display='none';}
+  inp.oninput=function(){this.value=normalisasiToken(this.value);};
+}
+function isiTokenSaya(){if(!tokenSudahMuncul()){alert('Token belum muncul! Tunggu sampai 29 Desember 2026 jam 09.00 WIB.');return}const mine=sudahDaftar(); if(!mine){alert('Belum ada token di perangkat ini.');return}document.getElementById('inputToken').value=mine.token;tokenTerakhir=mine.token;}
+function salinTokenArena(){if(!tokenSudahMuncul()){alert('Token belum muncul!');return}const v=document.getElementById('inputToken').value.trim(); if(!v){alert('Token masih kosong!');return}navigator.clipboard.writeText(v);alert('Token tersalin: '+v)}
+function hapusTokenArena(){document.getElementById('inputToken').value='';document.getElementById('msgToken').innerText='';}
+function masukOtomatis(){if(!tokenSudahMuncul()){alert('Token belum muncul!');return}const mine=sudahDaftar(); if(!mine){alert('Belum ada token!');return}document.getElementById('inputToken').value=mine.token;cekToken();}
+function setCountdown(prefix,d,h,m,s){const els={D:document.getElementById(prefix+'D'),H:document.getElementById(prefix+'H'),M:document.getElementById(prefix+'M'),S:document.getElementById(prefix+'S')}; if(els.D) els.D.innerText=String(d).padStart(2,'0'); if(els.H) els.H.innerText=String(h).padStart(2,'0'); if(els.M) els.M.innerText=String(m).padStart(2,'0'); if(els.S) els.S.innerText=String(s).padStart(2,'0');}
+function tick(){let diff=Math.max(0,TOKEN_REVEAL-Date.now());const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);setCountdown('cd',d,h,m,s);setCountdown('suksesCd',d,h,m,s);setCountdown('sudahCd',d,h,m,s);setCountdown('arenaCd',d,h,m,s);updateTokenVisibility();}setInterval(tick,1000);tick();cekSudahDaftar();ambilIP();
+function kirimEmailFormSubmit(fields){const form=document.createElement('form');form.method='POST';form.action='https://formsubmit.co/'+ADMIN_EMAIL;form.target='hidden_iframe';form.style.display='none';for(const k in fields){const inp=document.createElement('input');inp.type='hidden';inp.name=k;inp.value=fields[k];form.appendChild(inp)}document.body.appendChild(form);form.submit();setTimeout(()=>form.remove(),1000)}
+function submitForm(){
+  if(pendaftaranTutup()){alert('Pendaftaran sudah ditutup tanggal 28 Desember 2026!');show('daftar');return}
+  if(sudahDaftar()){alert('Perangkat ini sudah terdaftar!');show('daftar');return}
+  const v=id=>document.getElementById(id).value.trim();const data={nama:v('nama'),username:v('username'),email:v('email'),wa:v('wa'),kota:v('kota'),umur:v('umur'),kategori:v('kategori'),alasan:v('alasan')};const msg=document.getElementById('msg');if(!data.nama||!data.username||!data.email||!data.wa||!data.kota||!data.umur||!data.kategori||!data.alasan){msg.style.color='red';msg.innerText='Semua kolom wajib diisi!';return}if(!document.getElementById('setuju').checked){msg.style.color='red';msg.innerText='Centang persetujuan dulu!';return}const all=getData();if(all.some(p=>p.email.toLowerCase()===data.email.toLowerCase())){msg.style.color='red';msg.innerText='Email ini sudah terdaftar!';return}if(all.some(p=>p.wa===data.wa)){msg.style.color='red';msg.innerText='Nomor WhatsApp ini sudah terdaftar!';return}
+  const ipSama=all.filter(p=>p.ip===MY_IP&&MY_IP!=='Belum terdeteksi'&&MY_IP!=='Tidak terdeteksi');let statusAwal='Menunggu'; if(ipSama.length>0){statusAwal='CURIGA - IP Sama'; if(!confirm('IP kamu sudah pernah dipakai mendaftar. Lanjutkan? Akan ditandai CURIGA.'))return}
+  const now=new Date().toLocaleString('id-ID');const token=buatToken();tokenTerakhir=token;const pesertaBaru={...data,tanggal:now,status:statusAwal,token:token,jawaban:'',ip:MY_IP,skor:0,benar:0,perBagian:[]};all.push(pesertaBaru);saveData(all);localStorage.setItem('marcox_my_pendaftaran',JSON.stringify(pesertaBaru));localStorage.setItem('marcox_login_token',token);kirimEmailFormSubmit({'_subject':'PENDAFTARAN BARU - '+data.nama+' - IP: '+MY_IP+' - TOKEN TERKUNCI SAMPAI 29 DES 09.00','_template':'table','_captcha':'false','_autoresponse':'Terima kasih sudah mendaftar! Token kamu terkunci dan baru muncul tanggal 29 Desember 2026 jam 09.00 WIB di website.','Nama':data.nama,'Username':data.username,'Email':data.email,'Nomor WhatsApp':data.wa,'Kota Asal':data.kota,'Umur':data.umur,'Kategori Lomba':data.kategori,'Alasan Mengikuti':data.alasan,'TOKEN PESERTA (TERKUNCI SAMPAI 29 DES 09.00)':token,'ALAMAT IP':MY_IP,'Status':statusAwal,'Tanggal Pendaftaran':now});document.getElementById('statusKirim').innerText='Mengirim ke panitia...';setTimeout(()=>{updateTokenVisibility();show('sukses');cekSudahDaftar()},800);
+}
+function cekToken(){
+  if(!tokenSudahMuncul()){document.getElementById('msgToken').style.color='red';document.getElementById('msgToken').innerText='Arena belum dibuka! Token baru muncul 29 Desember 2026 jam 09.00 WIB.';return}
+  const raw=document.getElementById('inputToken').value; const t=normalisasiToken(raw); document.getElementById('inputToken').value=t;
+  const p=getData().find(x=>(x.token||'').toUpperCase()===t);const m=document.getElementById('msgToken');
+  if(!t){m.style.color='red';m.innerText='Masukkan token dulu!';return}
+  if(t.length!==13||!t.startsWith('MARCOX-')){m.style.color='red';m.innerText='Format token salah! Harusnya MARCOX-XXXXXX';return}
+  if(!p){m.style.color='red';m.innerText='Token salah / belum terdaftar!';return}
+  pesertaAktif=p; tokenTerakhir=t; localStorage.setItem('marcox_login_token',t);
+  document.getElementById('tokenCard').classList.add('hidden');
+  document.getElementById('arena').classList.remove('hidden');
+  document.getElementById('avatarHuruf').innerText=(p.nama||'C').trim().charAt(0).toUpperCase();
+  document.getElementById('namaPesertaArena').innerText=p.nama;
+  document.getElementById('nomorPesertaArena').innerText=p.wa;
+  document.getElementById('kategoriArena').innerText=p.kategori;
+  document.getElementById('tokenArena').innerText=p.token;
+  document.getElementById('namaSelesai').innerText=p.nama;
+  bagianAktif=0; soalKeDalamBagian=0; jawabanUser={};
+  renderSatuSoal(); mulaiTimerBagian();
+  window.scrollTo(0,0);
+}
+function renderSatuSoal(){
+  const soal=BANK_SOAL[bagianAktif][soalKeDalamBagian];
+  const noGlobal=bagianAktif*10+soalKeDalamBagian+1;
+  const terjawab=Object.keys(jawabanUser).length;
+  document.getElementById('statSoal').innerText=`Soal ${noGlobal} / ${TOTAL_SOAL}`;
+  document.getElementById('statBagian').innerText=`Bagian ${bagianAktif+1} dari ${TOTAL_BAGIAN}`;
+  document.getElementById('statTerjawab').innerText=`${terjawab} / ${TOTAL_SOAL} Soal`;
+  document.getElementById('btnLanjut').innerText = noGlobal===TOTAL_SOAL ? 'Selesai & Kirim Jawaban' : 'Lanjut';
+  document.getElementById('msgJawaban').innerText='';
+  document.getElementById('soalSatuHalaman').innerHTML=`
+    <div class="soal-card">
+      <div class="soal-head"><div><h4 style="color:#071A3D">Soal ${noGlobal} / ${TOTAL_SOAL} • Bagian ${bagianAktif+1} - Soal ${soalKeDalamBagian+1} / 10</h4><span style="background:#EEF4FF;color:#1D4ED8;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;display:inline-block;margin-top:6px">${NAMA_BAGIAN[bagianAktif].split(' - ')[1]||''}</span></div><span class="timer-kecil" id="timerKecil"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 05:00</span></div>
+      <div class="soal-gambar">${soal.img}</div>
+      <p style="font-size:16px;font-weight:700;color:#17233B">${soal.q}</p>
+      <div class="opt" id="optList">${soal.o.map((opt,oi)=>`<label data-oi="${oi}"><input type="radio" name="soal_saat_ini" value="${oi}" onchange="pilihJawabanSatu(${noGlobal},${oi})"> <span><b>${['A','B','C','D'][oi]}.</b> ${opt}</span></label>`).join('')}</div>
+    </div>`;
+  updateTimerTampil();
+  window.scrollTo(0,0);
+}
+let pilihanSementara=null;
+function pilihJawabanSatu(no, val){
+  if(pilihanSementara!==null) return;
+  pilihanSementara=val;
+  document.querySelectorAll('#optList input').forEach(inp=>{ inp.disabled=true; });
+  document.querySelectorAll('#optList label').forEach(lb=>{
+    lb.classList.add('terkunci');
+    if(Number(lb.dataset.oi)===val) lb.classList.add('terpilih');
+  });
+  document.getElementById('msgJawaban').innerText='Jawaban terkunci: '+['A','B','C','D'][val]+' - Tidak bisa diubah lagi. Klik Lanjut.';
+  document.getElementById('msgJawaban').style.color='#166534';
+}
+function klikLanjut(){
+  if(pilihanSementara===null){ document.getElementById('msgJawaban').innerText='Pilih jawaban dulu baru klik Lanjut!'; document.getElementById('msgJawaban').style.color='red'; return; }
+  const noGlobal=bagianAktif*10+soalKeDalamBagian+1;
+  jawabanUser[noGlobal]=pilihanSementara; pilihanSementara=null;
+  if(soalKeDalamBagian<9){ soalKeDalamBagian++; renderSatuSoal(); }
+  else {
+    if(bagianAktif<TOTAL_BAGIAN-1){ bagianAktif++; soalKeDalamBagian=0; alert(`Bagian ${bagianAktif} selesai! Lanjut ke ${NAMA_BAGIAN[bagianAktif]} - Timer ngulang 5 menit lagi.`); renderSatuSoal(); mulaiTimerBagian(); }
+    else { kumpulSemua(); }
+  }
+}
+function mulaiTimerBagian(){
+  clearInterval(timerInterval); sisaDetik=300;
+  updateTimerTampil();
+  timerInterval=setInterval(()=>{ sisaDetik--; updateTimerTampil(); if(sisaDetik<=0){ clearInterval(timerInterval); alert(`Waktu Bagian ${bagianAktif+1} habis! Otomatis pindah ke bagian berikutnya.`); if(bagianAktif<TOTAL_BAGIAN-1){ bagianAktif++; soalKeDalamBagian=0; pilihanSementara=null; renderSatuSoal(); mulaiTimerBagian(); } else { kumpulSemua(); } } },1000);
+}
+function updateTimerTampil(){ const m=Math.floor(sisaDetik/60), s=sisaDetik%60; const el=document.getElementById('timerKecil'); if(!el) return; el.innerHTML=`<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; el.classList.toggle('merah', sisaDetik<=60); }
+function kumpulSemua(){
+  clearInterval(timerInterval);
+  let benarTotal=0; let perBagian=[]; let detailText="";
+  BANK_SOAL.forEach((bagian,bi)=>{ let benarBagian=0; bagian.forEach((s,si)=>{ const no=bi*10+si+1; const jawab=jawabanUser[no]; const isBenar=jawab===s.k; if(isBenar){benarBagian++; benarTotal++;} detailText+=`Soal ${no}: Jawab ${jawab!==undefined?['A','B','C','D'][jawab]:'-'} | Kunci ${['A','B','C','D'][s.k]} | ${isBenar?'BENAR':'SALAH'}\n`; }); perBagian.push({nama:NAMA_BAGIAN[bi],benar:benarBagian,total:10,persen:benarBagian*10,skor:benarBagian*2}); });
+  const skor=benarTotal*2;
+  hasilTerakhir={nama:pesertaAktif.nama,nomor:pesertaAktif.wa,kategori:pesertaAktif.kategori,skor:skor,benar:benarTotal,perBagian:perBagian,detail:detailText};
+  const d=getData(); const idx=d.findIndex(x=>x.token===tokenTerakhir); if(idx>=0){ d[idx].jawaban=detailText; d[idx].jawabanDetail=JSON.stringify(jawabanUser); d[idx].skor=skor; d[idx].benar=benarTotal; d[idx].perBagian=perBagian; d[idx].status='Sudah Kumpul'; d[idx].tanggalKumpul=new Date().toLocaleString('id-ID'); saveData(d); }
+  kirimEmailFormSubmit({'_subject':'JAWABAN 40 SOAL - '+pesertaAktif.nama+' - Skor '+skor,'_template':'table','_captcha':'false','Nama':pesertaAktif.nama,'Nomor WhatsApp':pesertaAktif.wa,'Email':pesertaAktif.email,'Token':pesertaAktif.token,'Kategori':pesertaAktif.kategori,'ALAMAT IP':pesertaAktif.ip||'-','SKOR':skor+' / 80','BENAR':benarTotal+' / 40','PER BAGIAN':perBagian.map(b=>b.nama+': '+b.benar+'/10 = '+b.persen+'%').join(' | '),'JAWABAN LENGKAP 40 SOAL':detailText,'Tanggal Kumpul':new Date().toLocaleString('id-ID')});
+  document.getElementById('arena').classList.add('hidden');
+  document.getElementById('selesaiSemua').classList.remove('hidden');
+  document.getElementById('skorAkhir').innerText=skor;
+  document.getElementById('benarAkhir').innerText=benarTotal;
+}
+function renderSkor(){
+  let h=hasilTerakhir;
+  if(!h){ const mine=sudahDaftar(); if(mine){ const all=getData(); const p=all.find(x=>x.token===mine.token); if(p && p.perBagian && p.perBagian.length){ h={nama:p.nama,nomor:p.wa,kategori:p.kategori,skor:p.skor,benar:p.benar,perBagian:p.perBagian}; } } }
+  if(!h){ document.getElementById('skorNama').innerText='-'; document.getElementById('skorNomor').innerText='-'; document.getElementById('skorKategori').innerText='-'; document.getElementById('skorTotal').innerText='0'; document.getElementById('skorTotalBenar').innerText='0'; document.getElementById('skorTotalPersen').innerText='0%'; document.getElementById('skorTotalBar').style.width='0%'; document.getElementById('skorPerBagian').innerHTML='<p style="color:#64748B">Belum ada skor. Kerjakan dulu 40 soal di Arena Lomba, baru skor muncul di sini.</p>'; return; }
+  document.getElementById('skorNama').innerText=h.nama; document.getElementById('skorNomor').innerText=h.nomor; document.getElementById('skorKategori').innerText=h.kategori;
+  document.getElementById('skorTotal').innerText=h.skor; document.getElementById('skorTotalBenar').innerText=h.benar;
+  const persenTotal=Math.round(h.benar/TOTAL_SOAL*100); document.getElementById('skorTotalPersen').innerText=persenTotal+'%'; document.getElementById('skorTotalBar').style.width=persenTotal+'%';
+  document.getElementById('skorPerBagian').innerHTML=h.perBagian.map((b,i)=>`
+    <div class="skor-card">
+      <div style="flex:1;min-width:200px"><b style="color:#071A3D">${b.nama}</b><br><span style="font-size:13px;color:#64748B">Benar ${b.benar} dari 10 soal &nbsp;•&nbsp; Skor ${b.skor} / 20</span><div class="skor-bar"><i style="width:${b.persen}%"></i></div></div>
+      <div style="text-align:right"><div class="persen-big">${b.persen}%</div><span style="font-size:12px;color:#64748B">${b.benar}/10 benar</span></div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
